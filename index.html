@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="జన్మ నక్షత్రం మరియు రోజు నక్షత్రం ఆధారంగా తారాబలం లెక్కించండి">
+    <meta name="theme-color" content="#4A90E2">
+    <title>తారాబలం కాలిక్యులేటర్</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png"
+        href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAABjklEQVR4nO2WzU7CQBSG+QO8gRfxBrwBb+INvIE38AbeQOMNNF5A4w00XkDjBTReQI0X0HgDjb+Jxh9M1JhoTGySJs5JZ7pQoO1OC01M/JJvszPTnm/6nXYK8F89VgBUAVQA7AHYBbANoAygCGB9kfJC7YPaF32Q+0Id5L5sC1AEsIl/ixze2xLACoB1/HusC9ACUMD/j3UhWhrArAXYltnQ5ozXYF0QIAlgTWZDmzPeGBME6MpsRs14Y0wRwJYrwJNMlvNleSJj/wBKAM5lOs8yn0tZf04lADMyW96c8SaZIsCJzHYis+XNuRME6MlsPY0Ac0LcCQJcymyXrjlvXZR9IQhwL7Pdu+a8dVH2hSBAV2brakTIu+a/EgS4kdluNCLkXfNfCQL4MpsfwRBdVXmq8oF+x0yheVPIy8w3zfD0Iwu9hj4P1P1QfWCmVcwTIK8RZUojirzOfHME8AyszQE0LTQHUE9GKJkT0QvNU0U8rj9CPlC/o36S+qF0waMaG/qhNHP+qh/kLzyL99XDrwAAAABJRU5ErkJggg==">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1 class="app-title">తారాబలం కాలిక్యులేటర్</h1>
+        </header>
+
+        <main>
+            <!-- Day Star Selection -->
+            <section class="card">
+                <h2 class="section-title">రోజు నక్షత్రం ఎంచుకోండి</h2>
+                <select id="dayStar" class="select-input">
+                    <option value="" selected>-- రోజు నక్షత్రం ఎంచుకోండి --</option>
+                    <option value="0">అశ్విని, మఘ, మూల</option>
+                    <option value="1">భరణి, పూర్వఫల్గుణి, పూర్వాషాఢ</option>
+                    <option value="2">కృత్తిక, ఉత్తరఫల్గుణి, ఉత్తరాషాఢ</option>
+                    <option value="3">రోహిణి, హస్త, శ్రవణ</option>
+                    <option value="4">మృగశిర, చిత్ర, ధనిష్ట</option>
+                    <option value="5">ఆర్ద్ర, స్వాతి, శతభిష</option>
+                    <option value="6">పునర్వసు, విశాఖ, పూర్వాభాద్ర</option>
+                    <option value="7">పుష్య, అనురాధ, ఉత్తరాభాద్ర</option>
+                    <option value="8">ఆశ్లేష, జ్యేష్ఠ, రేవతి</option>
+                </select>
+            </section>
+
+            <!-- Persons List -->
+            <section class="card">
+                <div class="section-header">
+                    <h2 class="section-title">వ్యక్తుల జన్మ నక్షత్రాలు</h2>
+                    <button id="addPersonBtn" class="btn btn-primary">+ వ్యక్తిని జోడించు</button>
+                </div>
+                <div id="personsList"></div>
+            </section>
+
+            <!-- Calculate Button -->
+            <button id="calculateBtn" class="btn btn-calculate">తారాబలం లెక్కించండి</button>
+
+            <!-- Results -->
+            <section id="resultsSection" class="card results-section" style="display: none;">
+                <h2 class="section-title">తారాబలం ఫలితాలు</h2>
+                <div id="results"></div>
+            </section>
+
+            <!-- Reference Table -->
+            <section class="card">
+                <h2 class="section-title">సూచన పట్టిక</h2>
+                <div class="table-responsive">
+                    <table class="reference-table">
+                        <thead>
+                            <tr>
+                                <th>సంఖ్య</th>
+                                <th>గ్రహం</th>
+                                <th>పేరు</th>
+                                <th>ఫలితం</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="result-bad">
+                                <td>1</td>
+                                <td>శని</td>
+                                <td>జన్మ</td>
+                                <td>మంచిది కాదు</td>
+                            </tr>
+                            <tr class="result-very-good">
+                                <td>2</td>
+                                <td>గురు</td>
+                                <td>సంపత</td>
+                                <td>చాలా మంచిది</td>
+                            </tr>
+                            <tr class="result-bad">
+                                <td>3</td>
+                                <td>కుజ</td>
+                                <td>విపత్</td>
+                                <td>చెడ్డది</td>
+                            </tr>
+                            <tr class="result-good">
+                                <td>4</td>
+                                <td>రవి</td>
+                                <td>క్షేమ</td>
+                                <td>మంచిది</td>
+                            </tr>
+                            <tr class="result-bad">
+                                <td>5</td>
+                                <td>రాహు</td>
+                                <td>ప్రత్యక</td>
+                                <td>మంచిది కాదు</td>
+                            </tr>
+                            <tr class="result-very-good">
+                                <td>6</td>
+                                <td>శుక్ర</td>
+                                <td>సాధన</td>
+                                <td>చాలా మంచిది</td>
+                            </tr>
+                            <tr class="result-totally-bad">
+                                <td>7</td>
+                                <td>బుధ</td>
+                                <td>నైధన</td>
+                                <td>పూర్తిగా చెడ్డది</td>
+                            </tr>
+                            <tr class="result-good">
+                                <td>8</td>
+                                <td>చంద్ర</td>
+                                <td>మిత్ర</td>
+                                <td>మంచిది</td>
+                            </tr>
+                            <tr class="result-good">
+                                <td>9</td>
+                                <td>కేతు</td>
+                                <td>పరమిత్ర</td>
+                                <td>మంచిది</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
